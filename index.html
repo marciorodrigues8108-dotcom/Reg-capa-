@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zip Regedit - Sensi no Pescoço</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background-color: #161b22;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            border: 1px solid #30363d;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            padding: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #ff4757;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .card {
+            background-color: #21262d;
+            padding: 16px;
+            border-radius: 12px;
+            border-left: 4px solid #ff4757;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #f0f6fc;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #8b949e;
+        }
+        .value-box {
+            background-color: #0d1117;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #7ee787;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .action-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(35, 134, 54, 0.4);
+        }
+        .action-btn:hover {
+            background-color: #2ea043;
+        }
+        #status-toast {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #238636;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            🎯 ZIP REGEDIT - SENSI NO PESCOÇO
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <div class="card-title">DPI Recomendada (Estável)</div>
+                <div class="card-desc">Ideal para a mira não passar da cabeça e focar no peito/pescoço:</div>
+                <div class="value-box">
+                    <span>DPI: 580 / 600</span>
+                    <span>📱</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Velocidad do Ponteiro / Cursor</div>
+                <div class="card-desc">Ajuste ideal para o toque deslizar sem travar:</div>
+                <div class="value-box">
+                    <span>Máximo (No talo)</span>
+                    <span>⚡</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Configuração Interna do Jogo</div>
+                <div class="card-desc">Geral: 95 | Red Dot: 92 | Mira 2X: 88</div>
+                <div class="value-box">
+                    <span>Puxadão Preciso</span>
+                    <span>🔥</span>
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="aplicarRegedit()">APLICAR CONFIGURAÇÃO VIP</button>
+        </div>
+
+        <div id="status-toast">Sensi aplicada com sucesso! Teste no treinamento.</div>
+    </div>
+
+    <script>
+        function aplicarRegedit() {
+            const toast = document.getElementById('status-toast');
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
